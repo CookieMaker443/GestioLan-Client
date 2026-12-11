@@ -86,165 +86,169 @@
                         </ToggleButton>
                     </HBox>
                 </HBox>
-            <GridPane maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="120.0" prefWidth="720.0">
-              <columnConstraints>
-                  <ColumnConstraints fillWidth="false" halignment="CENTER" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="10.0" percentWidth="33.33" />
-                <ColumnConstraints fillWidth="false" halignment="CENTER" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="10.0" percentWidth="33.33" />
-                <ColumnConstraints fillWidth="false" halignment="CENTER" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="10.0" percentWidth="33.0" />
-              </columnConstraints>
-              <rowConstraints>
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-              </rowConstraints>
-               <children>
-   
-                       <!-- Colonna sinistra: filtro quantità -->
-                       <GridPane hgap="16" styleClass="filter-grid" vgap="12" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
-                           <columnConstraints>
-                               <ColumnConstraints maxWidth="190" minWidth="140" prefWidth="190" />
-                               <ColumnConstraints maxWidth="190" minWidth="140" prefWidth="190" />
-                           </columnConstraints>
-                           <CheckBox fx:id="quantityFilterCheck" text="%filter.byQuantity" GridPane.columnIndex="0" GridPane.rowIndex="0" GridPane.valignment="BOTTOM" />
-                           <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="0">
-                               <Label styleClass="field-label" text="%filter.quantity" />
-                               <TextField fx:id="quantityField" maxWidth="Infinity" styleClass="form-input" text="0" />
-                           </VBox>
-                           <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="1">
-                               <Label styleClass="field-label" text="%filter.compare" />
-                               <!-- voci i18n: filter.compare.gt / filter.compare.lt (popolata dal controller) -->
-                               <ComboBox fx:id="compareCombo" maxWidth="Infinity" styleClass="form-input" />
-                           </VBox>
-                           <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                               <Label styleClass="field-label" text="%filter.unitType" />
-                               <!-- voce "Tutti i tipi" (filter.unit.all) + tipi di quantità dal backend (popolata dal controller) -->
-                               <ComboBox fx:id="unitTypeCombo" maxWidth="Infinity" styleClass="form-input" />
-                           </VBox>
-                     <rowConstraints>
-                        <RowConstraints />
-                        <RowConstraints />
-                     </rowConstraints>
-                     <GridPane.margin>
-                        <Insets left="10.0" />
-                     </GridPane.margin>
-                       </GridPane>
-   
-                       <Region maxWidth="1" minWidth="1" prefWidth="1" styleClass="vertical-divider" GridPane.columnIndex="2" />
-   
-                       <!-- Colonna centrale: filtri immagini / categorie -->
-                       <VBox alignment="CENTER_LEFT" spacing="12" styleClass="filter-segments" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
-                           <VBox spacing="4">
-                               <Label styleClass="field-label" text="%filter.images" />
-                               <HBox alignment="CENTER_LEFT" maxWidth="-Infinity" styleClass="segment-group">
-                                   <ToggleButton fx:id="imagesAllToggle" selected="true" styleClass="segment-button" userData="all">
-                               <toggleGroup>
-                                 <ToggleGroup fx:id="imageFilterGroup" />
-                              </toggleGroup>
-                                       <graphic>
-                                 <SVGPath content="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" styleClass="icon" />
-                              </graphic>
-                                       <tooltip>
-                                 <Tooltip text="%filter.images.all" />
-                              </tooltip>
-                                   </ToggleButton>
-                                   <ToggleButton fx:id="imagesWithToggle" styleClass="segment-button" userData="with">
-                               <toggleGroup>
-                                 <fx:reference source="imageFilterGroup" />
-                              </toggleGroup>
-                                       <graphic>
-                                 <SVGPath content="M3 5h18v14H3zM3 17l5-5 4 4 3-3 6 6M8.5 9.5h.01" styleClass="icon" />
-                              </graphic>
-                                       <tooltip>
-                                 <Tooltip text="%filter.images.with" />
-                              </tooltip>
-                                   </ToggleButton>
-                                   <ToggleButton fx:id="imagesWithoutToggle" styleClass="segment-button" userData="without">
-                               <toggleGroup>
-                                 <fx:reference source="imageFilterGroup" />
-                              </toggleGroup>
-                                       <graphic>
-                                 <SVGPath content="M3 5h18v14H3zM3 17l5-5 4 4 3-3 6 6M8.5 9.5h.01 M4 20L20 4" styleClass="icon" />
-                              </graphic>
-                                       <tooltip>
-                                 <Tooltip text="%filter.images.without" />
-                              </tooltip>
-                                   </ToggleButton>
-                               </HBox>
-                           </VBox>
-                           <VBox spacing="4">
-                               <Label styleClass="field-label" text="%filter.categories" />
-                               <HBox alignment="CENTER_LEFT" maxWidth="-Infinity" styleClass="segment-group">
-                                   <ToggleButton fx:id="categoriesAllToggle" selected="true" styleClass="segment-button" userData="all">
-                               <toggleGroup>
-                                 <ToggleGroup fx:id="categoryFilterGroup" />
-                              </toggleGroup>
-                                       <graphic>
-                                 <SVGPath content="M4 6h16M4 12h16M4 18h16" styleClass="icon" />
-                              </graphic>
-                                       <tooltip>
-                                 <Tooltip text="%filter.categories.all" />
-                              </tooltip>
-                                   </ToggleButton>
-                                   <ToggleButton fx:id="categoriesWithToggle" styleClass="segment-button" userData="with">
-                               <toggleGroup>
-                                 <fx:reference source="categoryFilterGroup" />
-                              </toggleGroup>
-                                       <graphic>
-                                 <SVGPath content="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z M7.5 7.5h.01" styleClass="icon" />
-                              </graphic>
-                                       <tooltip>
-                                 <Tooltip text="%filter.categories.with" />
-                              </tooltip>
-                                   </ToggleButton>
-                                   <ToggleButton fx:id="categoriesWithoutToggle" styleClass="segment-button" userData="without">
-                               <toggleGroup>
-                                 <fx:reference source="categoryFilterGroup" />
-                              </toggleGroup>
-                                       <graphic>
-                                 <SVGPath content="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z M7.5 7.5h.01 M4 20L20 4" styleClass="icon" />
-                              </graphic>
-                                       <tooltip>
-                                 <Tooltip text="%filter.categories.without" />
-                              </tooltip>
-                                   </ToggleButton>
-                               </HBox>
-                           </VBox>
-                       </VBox>
-   
-                       <Region maxWidth="1" minWidth="1" prefWidth="1" styleClass="vertical-divider" GridPane.columnIndex="2" />
-   
-                       <!-- Colonna destra: azioni.
-                            In modalità "elimina" il controller cambia testo/stile: addButton -> "Elimina ({0})" (btn-danger), deleteButton -> "Annulla" -->
-                       <GridPane alignment="CENTER" hgap="8" styleClass="action-grid" vgap="12" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
-                           <columnConstraints>
-                               <ColumnConstraints maxWidth="132" minWidth="132" prefWidth="132" />
-                               <ColumnConstraints maxWidth="132" minWidth="132" prefWidth="132" />
-                           </columnConstraints>
-                           <Button fx:id="resetButton" maxWidth="Infinity" onAction="#onReset" styleClass="btn, btn-secondary" text="%filter.reset" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                           <Button fx:id="searchButton" maxWidth="Infinity" onAction="#onSearch" styleClass="btn, btn-primary" text="%filter.search" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-                           <Button fx:id="addButton" maxWidth="Infinity" onAction="#onAddOrConfirmDelete" styleClass="btn, btn-accent-outline" text="%dashboard.add" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                           <Button fx:id="deleteButton" maxWidth="Infinity" onAction="#onDeleteOrCancel" styleClass="btn, btn-danger-outline" text="%dashboard.delete" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                     <rowConstraints>
-                        <RowConstraints />
-                        <RowConstraints />
-                     </rowConstraints>
-                     <GridPane.margin>
-                        <Insets right="10.0" />
-                     </GridPane.margin>
-                       </GridPane>
-               </children>
-               <padding>
-                  <Insets left="20.0" right="20.0" />
-               </padding>
-            </GridPane>
+                <GridPane maxHeight="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="120.0" prefWidth="720.0">
+                <columnConstraints>
+                    <ColumnConstraints fillWidth="false" halignment="CENTER" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="10.0" percentWidth="33.33" />
+                    <ColumnConstraints fillWidth="false" halignment="CENTER" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="10.0" percentWidth="33.33" />
+                    <ColumnConstraints fillWidth="false" halignment="CENTER" hgrow="SOMETIMES" maxWidth="-Infinity" minWidth="10.0" percentWidth="33.0" />
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                </rowConstraints>
+                <children>
+    
+                        <!-- Colonna sinistra: filtro quantità -->
+                        <GridPane hgap="16" styleClass="filter-grid" vgap="12" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                            <columnConstraints>
+                                <ColumnConstraints maxWidth="190" minWidth="140" prefWidth="190" />
+                                <ColumnConstraints maxWidth="190" minWidth="140" prefWidth="190" />
+                            </columnConstraints>
+                            <CheckBox fx:id="quantityFilterCheck" text="%filter.byQuantity" GridPane.columnIndex="0" GridPane.rowIndex="0" GridPane.valignment="BOTTOM" />
+                            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                <Label styleClass="field-label" text="%filter.quantity" />
+                                <TextField fx:id="quantityField" maxWidth="Infinity" styleClass="form-input" text="0" />
+                            </VBox>
+                            <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                <Label styleClass="field-label" text="%filter.compare" />
+                                <!-- voci i18n: filter.compare.gt / filter.compare.lt (popolata dal controller) -->
+                                <ComboBox fx:id="compareCombo" maxWidth="Infinity" styleClass="form-input" />
+                            </VBox>
+                            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                <Label styleClass="field-label" text="%filter.unitType" />
+                                <!-- voce "Tutti i tipi" (filter.unit.all) + tipi di quantità dal backend (popolata dal controller) -->
+                                <ComboBox fx:id="unitTypeCombo" maxWidth="Infinity" styleClass="form-input" />
+                            </VBox>
+                        <rowConstraints>
+                            <RowConstraints />
+                            <RowConstraints />
+                        </rowConstraints>
+                        <GridPane.margin>
+                            <Insets left="10.0" />
+                        </GridPane.margin>
+                        </GridPane>
+    
+                        <Region maxWidth="1" minWidth="1" prefWidth="1" styleClass="vertical-divider" GridPane.columnIndex="2" />
+    
+                        <!-- Colonna centrale: filtri immagini / categorie -->
+                        <VBox alignment="CENTER_LEFT" spacing="12" styleClass="filter-segments" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                            <VBox spacing="4">
+                                <Label styleClass="field-label" text="%filter.images" />
+                                <HBox alignment="CENTER_LEFT" maxWidth="-Infinity" styleClass="segment-group">
+                                    <ToggleButton fx:id="imagesAllToggle" selected="true" styleClass="segment-button" userData="all">
+                                <toggleGroup>
+                                    <ToggleGroup fx:id="imageFilterGroup" />
+                                </toggleGroup>
+                                        <graphic>
+                                    <SVGPath content="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" styleClass="icon" />
+                                </graphic>
+                                        <tooltip>
+                                    <Tooltip text="%filter.images.all" />
+                                </tooltip>
+                                    </ToggleButton>
+                                    <ToggleButton fx:id="imagesWithToggle" styleClass="segment-button" userData="with">
+                                <toggleGroup>
+                                    <fx:reference source="imageFilterGroup" />
+                                </toggleGroup>
+                                        <graphic>
+                                    <SVGPath content="M3 5h18v14H3zM3 17l5-5 4 4 3-3 6 6M8.5 9.5h.01" styleClass="icon" />
+                                </graphic>
+                                        <tooltip>
+                                    <Tooltip text="%filter.images.with" />
+                                </tooltip>
+                                    </ToggleButton>
+                                    <ToggleButton fx:id="imagesWithoutToggle" styleClass="segment-button" userData="without">
+                                <toggleGroup>
+                                    <fx:reference source="imageFilterGroup" />
+                                </toggleGroup>
+                                        <graphic>
+                                    <SVGPath content="M3 5h18v14H3zM3 17l5-5 4 4 3-3 6 6M8.5 9.5h.01 M4 20L20 4" styleClass="icon" />
+                                </graphic>
+                                        <tooltip>
+                                    <Tooltip text="%filter.images.without" />
+                                </tooltip>
+                                    </ToggleButton>
+                                </HBox>
+                            </VBox>
+                            <VBox spacing="4">
+                                <Label styleClass="field-label" text="%filter.categories" />
+                                <HBox alignment="CENTER_LEFT" maxWidth="-Infinity" styleClass="segment-group">
+                                    <ToggleButton fx:id="categoriesAllToggle" selected="true" styleClass="segment-button" userData="all">
+                                <toggleGroup>
+                                    <ToggleGroup fx:id="categoryFilterGroup" />
+                                </toggleGroup>
+                                        <graphic>
+                                    <SVGPath content="M4 6h16M4 12h16M4 18h16" styleClass="icon" />
+                                </graphic>
+                                        <tooltip>
+                                    <Tooltip text="%filter.categories.all" />
+                                </tooltip>
+                                    </ToggleButton>
+                                    <ToggleButton fx:id="categoriesWithToggle" styleClass="segment-button" userData="with">
+                                <toggleGroup>
+                                    <fx:reference source="categoryFilterGroup" />
+                                </toggleGroup>
+                                        <graphic>
+                                    <SVGPath content="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z M7.5 7.5h.01" styleClass="icon" />
+                                </graphic>
+                                        <tooltip>
+                                    <Tooltip text="%filter.categories.with" />
+                                </tooltip>
+                                    </ToggleButton>
+                                    <ToggleButton fx:id="categoriesWithoutToggle" styleClass="segment-button" userData="without">
+                                <toggleGroup>
+                                    <fx:reference source="categoryFilterGroup" />
+                                </toggleGroup>
+                                        <graphic>
+                                    <SVGPath content="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z M7.5 7.5h.01 M4 20L20 4" styleClass="icon" />
+                                </graphic>
+                                        <tooltip>
+                                    <Tooltip text="%filter.categories.without" />
+                                </tooltip>
+                                    </ToggleButton>
+                                </HBox>
+                            </VBox>
+                        </VBox>
+    
+                        <Region maxWidth="1" minWidth="1" prefWidth="1" styleClass="vertical-divider" GridPane.columnIndex="2" />
+    
+                        <!-- Colonna destra: azioni.
+                                In modalità "elimina" il controller cambia testo/stile: addButton -> "Elimina ({0})" (btn-danger), deleteButton -> "Annulla" -->
+                        <GridPane alignment="CENTER" hgap="8" styleClass="action-grid" vgap="12" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                            <columnConstraints>
+                                <ColumnConstraints maxWidth="132" minWidth="132" prefWidth="132" />
+                                <ColumnConstraints maxWidth="132" minWidth="132" prefWidth="132" />
+                            </columnConstraints>
+                            <Button fx:id="resetButton" maxWidth="Infinity" onAction="#onReset" styleClass="btn, btn-secondary" text="%filter.reset" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                            <Button fx:id="searchButton" maxWidth="Infinity" onAction="#onSearch" styleClass="btn, btn-primary" text="%filter.search" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                            <Button fx:id="addButton" maxWidth="Infinity" onAction="#onAddOrConfirmDelete" styleClass="btn, btn-accent-outline" text="%dashboard.add" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                            <Button fx:id="deleteButton" maxWidth="Infinity" onAction="#onDeleteOrCancel" styleClass="btn, btn-danger-outline" text="%dashboard.delete" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <rowConstraints>
+                            <RowConstraints />
+                            <RowConstraints />
+                        </rowConstraints>
+                        <GridPane.margin>
+                            <Insets right="10.0" />
+                        </GridPane.margin>
+                        </GridPane>
+                </children>
+                <padding>
+                    <Insets left="20.0" right="20.0" />
+                </padding>
+                </GridPane>
             </VBox>
 
             <!-- Griglia articoli -->
             <VBox styleClass="items-section" VBox.vgrow="ALWAYS">
+
                 <Label fx:id="selectionHintLabel" managed="false" styleClass="hint-text" text="%dashboard.selectionHint" visible="false" wrapText="true" />
+
                 <ScrollPane fx:id="itemScroll" fitToWidth="true" hbarPolicy="NEVER" styleClass="items-scroll" VBox.vgrow="ALWAYS">
                     <StackPane alignment="TOP_LEFT" styleClass="items-container">
                         <Label fx:id="noItemsLabel" managed="false" styleClass="empty-text" text="%dashboard.noItems" visible="false" StackPane.alignment="TOP_CENTER" />
+                        
                         <!-- popolato da codice con components/ItemCard.fxml -->
-                        <FlowPane fx:id="itemGrid" hgap="18" styleClass="item-grid" vgap="18" />
+                        <FlowPane fx:id="itemGrid" hgap="18" styleClass="item-grid" vgap="18">
+                        </FlowPane>
                     </StackPane>
                 </ScrollPane>
 
@@ -279,7 +283,7 @@
     <!-- ============ OVERLAY: pannello chat assistente ============ -->
     <fx:include fx:id="chatPanel" source="ChatPanel.fxml" visible="false" StackPane.alignment="CENTER_RIGHT" />
 
-                      <!-- ============ OVERLAY: menu profilo (si apre sotto l'avatar) ============ -->
+    <!-- ============ OVERLAY: menu profilo (si apre sotto l'avatar) ============ -->
     <fx:include fx:id="profileMenu" managed="false" source="ProfileMenu.fxml" translateX="-28" translateY="72" visible="false" StackPane.alignment="TOP_RIGHT" />
 
     <!-- ============ Pulsante flottante chat ============ -->

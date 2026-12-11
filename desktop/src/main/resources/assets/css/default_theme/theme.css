@@ -74,6 +74,10 @@
 }
 
 
+
+
+
+
 /* =====================================================================================
    2. FONT - si attivano con una classe sul root (impostazione "Font")
    ===================================================================================== */
@@ -82,6 +86,11 @@
 .root.font-system { -fx-font-family: "System"; }
 .root.font-serif  { -fx-font-family: "Georgia", "Times New Roman", "Serif"; }
 .root.font-mono   { -fx-font-family: "IBM Plex Mono", "Consolas", "Monospaced"; }
+
+
+
+
+
 
 
 /* =====================================================================================
@@ -95,126 +104,101 @@
 
 /* etichetta sopra un campo (es. "Username", "Quantità") */
 .field-label {
-    /* colore secondario */
-    -fx-text-fill: -gl-muted;
-    /* testo più piccolo */
-    -fx-font-size: 13px;
+    -fx-text-fill: -gl-muted;   /* colore secondario */
+    -fx-font-size: 13px;        /* testo più piccolo */
 }
 
 /* testo di aiuto / descrizione sotto i titoli */
 .hint-text {
-    /* colore secondario */
-    -fx-text-fill: -gl-muted;
-    /* testo più piccolo */
-    -fx-font-size: 13px;
+    -fx-text-fill: -gl-muted;   /* colore secondario */
+    -fx-font-size: 13px;        /* testo più piccolo */
 }
 
 /* testo molto discreto (es. "Item ID: 12") */
 .faint-text {
-    /* colore molto tenue */
-    -fx-text-fill: -gl-faint;
-    /* testo piccolo */
-    -fx-font-size: 12px;
+    -fx-text-fill: -gl-faint;   /* colore molto tenue */
+    -fx-font-size: 12px;        /* testo piccolo */
 }
 
 /* titolo di sezione dentro card e pagine */
 .section-title {
-    /* grandezza del titolo */
-    -fx-font-size: 16px;
-    /* spessore del titolo */
-    -fx-font-weight: 600;
+    -fx-font-size: 16px;        /* grandezza del titolo */
+    -fx-font-weight: 600;       /* spessore del titolo */
 }
 
 /* messaggio di errore (es. login fallito) */
 .error-text {
-    /* colore errore */
-    -fx-text-fill: -gl-danger;
+    -fx-text-fill: -gl-danger;  /* colore errore */
 }
 
 /* messaggio "nessun risultato" */
 .empty-text {
-    /* colore secondario */
-    -fx-text-fill: -gl-muted;
-    /* spazio sopra/sotto il messaggio */
-    -fx-padding: 48 0 48 0;
+    -fx-text-fill: -gl-muted;       /* colore secondario */ 
+    -fx-padding: 48 0 48 0;         /* spazio sopra/sotto il messaggio */
 }
 
 /* icone disegnate con SVGPath: solo contorno, niente riempimento */
 .icon {
-    /* nessun riempimento */
-    -fx-fill: transparent;
-    /* colore del tratto */
-    -fx-stroke: -gl-ink;
-    /* spessore del tratto */
-    -fx-stroke-width: 2;
-    /* estremità arrotondate */
-    -fx-stroke-line-cap: round;
-    /* angoli arrotondati */
-    -fx-stroke-line-join: round;
+    -fx-fill: transparent;          /* nessun riempimento */
+    -fx-stroke: -gl-ink;            /* colore del tratto */
+    -fx-stroke-width: 2;            /* spessore del tratto */
+    -fx-stroke-line-cap: round;     /* estremità arrotondate */
+    -fx-stroke-line-join: round;    /* angoli arrotondati */
 }
-/* icona con colore principale */
-.icon-accent { -fx-stroke: -gl-accent; }
-/* icona con colore di pericolo */
-.icon-danger { -fx-stroke: -gl-danger; }
+
+
+.icon-accent { -fx-stroke: -gl-accent; }    /* icona con colore principale */
+.icon-danger { -fx-stroke: -gl-danger; }    /* icona con colore di pericolo */
 /* icona con tratto più spesso (spunta) */
 .icon-bold {
-    /* spessore del tratto */
-    -fx-stroke-width: 2.5;
+    -fx-stroke-width: 2.5;  /* spessore del tratto */
 }
+
 /* icona grande (avatar nel profilo) */
 .icon-large {
-    /* ingrandimento orizzontale */
-    -fx-scale-x: 2.17;
-    /* ingrandimento verticale */
-    -fx-scale-y: 2.17;
-    /* tratto più sottile per compensare l'ingrandimento */
-    -fx-stroke-width: 1.5;
+    -fx-scale-x: 2.17;      /* ingrandimento orizzontale */
+    -fx-scale-y: 2.17;      /* ingrandimento verticale */
+    -fx-stroke-width: 1.5;  /* tratto più sottile per compensare l'ingrandimento */
 }
+
 /* icona del pulsante chat flottante */
 .icon-fab {
-    /* colore dell'icona sopra il colore secondario */
-    -fx-stroke: -gl-onaccent2;
+    -fx-stroke: -gl-onaccent2;  /* colore dell'icona sopra il colore secondario */
 }
 
 /* aree scorrevoli: trasparenti, senza bordo */
 .scroll-pane {
-    /* sfondo trasparente */
-    -fx-background-color: transparent;
-    /* nessun margine interno dello sfondo */
-    -fx-background-insets: 0;
-    /* nessun padding */
-    -fx-padding: 0;
+    -fx-background-color: transparent;  /* sfondo trasparente */
+    -fx-background-insets: 0;           /* nessun margine interno dello sfondo */
+    -fx-padding: 0;                     /* nessun padding */
 }
 .scroll-pane > .viewport {
-    /* viewport trasparente */
-    -fx-background-color: transparent;
+    -fx-background-color: transparent;  /* viewport trasparente */
 }
 .scroll-pane > .corner {
-    /* angolo tra le due barre trasparente */
-    -fx-background-color: transparent;
+    -fx-background-color: transparent;  /* angolo tra le due barre trasparente */
 }
 
 /* linea separatrice orizzontale (es. nel profilo) */
 .separator > .line {
-    /* colore della linea */
-    -fx-border-color: -gl-soft;
-    /* spessore della linea */
-    -fx-border-width: 1 0 0 0;
+    -fx-border-color: -gl-soft; /* colore della linea */
+    -fx-border-width: 1 0 0 0;  /* spessore della linea */
 }
 
 /* linea verticale tra le colonne (filtri, profilo) */
 .vertical-divider {
-    /* colore della linea */
-    -fx-background-color: -gl-line;
+    -fx-background-color: -gl-line; /* colore della linea */
 }
 
 /* tooltip */
 .tooltip {
-    /* sfondo del tooltip */
-    -fx-background-color: -gl-ink;
-    /* colore del testo del tooltip */
-    -fx-text-fill: -gl-surface;
+    -fx-background-color: -gl-ink;  /* sfondo del tooltip */
+    -fx-text-fill: -gl-surface;     /* colore del testo del tooltip */
 }
+
+
+
+
 
 
 /* =====================================================================================
@@ -223,8 +207,7 @@
 
 /* sfondo di una pagina intera (Impostazioni, Profilo, Crediti, Admin, ...) */
 .page-root {
-    /* sfondo pagina */
-    -fx-background-color: -gl-bg;
+    -fx-background-color: -gl-bg;   /* sfondo pagina */
 }
 
 /* barra superiore con tasto "indietro" e titolo */
@@ -288,6 +271,11 @@
     /* nessun colore proprio */
     -fx-background-color: transparent;
 }
+
+
+
+
+
 
 
 /* =====================================================================================
@@ -423,6 +411,10 @@
     -fx-cursor: hand;
 }
 
+
+
+/* AVATAR */
+
 /* avatar tondo (in alto a destra nella dashboard) */
 .avatar-button {
     /* dimensione */
@@ -510,31 +502,31 @@
     -fx-min-height: 52px;
     -fx-pref-width: 52px;
     -fx-pref-height: 52px;
-    /* sfondo chiaro */
-    -fx-background-color: -gl-surface;
-    /* bordo */
-    -fx-border-color: -gl-line2;
+    
+    -fx-background-color: -gl-surface;  /* sfondo chiaro */
+    -fx-border-color: -gl-line2;        /* bordo */
+
     /* angoli arrotondati */
     -fx-background-radius: 10;
     -fx-border-radius: 10;
+
     /* nessun margine interno */
     -fx-background-insets: 0;
     -fx-padding: 0;
-    /* cursore a manina */
-    -fx-cursor: hand;
+    
+    -fx-cursor: hand;   /* cursore a manina */
 }
 
 /* gruppo di bottoni "segmentati" (ricerca nome/ID, filtri immagini/categorie) */
 .segment-group {
-    /* bordo del gruppo */
-    -fx-border-color: -gl-line2;
-    /* angoli arrotondati del bordo */
-    -fx-border-radius: 8;
-    /* angoli arrotondati dello sfondo */
-    -fx-background-radius: 8;
-    /* sfondo del gruppo */
-    -fx-background-color: -gl-surface;
+    -fx-border-color: -gl-line2;    /* bordo del gruppo */
+    -fx-border-radius: 8;           /* angoli arrotondati del bordo */
+
+    /* angoli arrotondati dello sfondo
+    -fx-background-radius: 8; apparenemente non funziona */
+    -fx-background-color: -gl-surface;  /* sfondo del gruppo */
 }
+
 /* singolo bottone del gruppo segmentato */
 .segment-button {
     /* dimensione */
@@ -542,39 +534,45 @@
     -fx-min-height: 44px;
     -fx-pref-width: 48px;
     -fx-pref-height: 44px;
-    /* sfondo non selezionato */
-    -fx-background-color: -gl-surface;
+    
+    -fx-background-color: -gl-surface;  /* sfondo non selezionato */
+
     /* angoli quadrati: l'arrotondamento lo dà il gruppo */
-    -fx-background-radius: 0;
-    -fx-background-insets: 0;
+    -fx-background-radius: 8;   /* serve per arrotondare i bordi del colore  */
+    -fx-background-insets: 4;   /* tipo il padding */
     -fx-padding: 0;
-    /* cursore a manina */
-    -fx-cursor: hand;
+    
+    -fx-cursor: hand;           /* cursore a manina */
 }
+
 .segment-button:selected {
-    /* sfondo del bottone scelto */
-    -fx-background-color: -gl-accent;
+    -fx-background-color: -gl-accent;   /* sfondo del bottone scelto */
+    -fx-border-radius: 8;               /* angoli arrotondati del bordo */
 }
+
 .segment-button:selected .icon {
-    /* icona del bottone scelto */
-    -fx-stroke: -gl-onaccent;
+    -fx-stroke: -gl-onaccent;   /* icona del bottone scelto */
 }
+
 /* variante con testo (filtro email nel pannello admin) */
 .segment-button-text {
-    /* larghezza adattata al testo */
-    -fx-pref-width: -1;
+    -fx-pref-width: -1;     /* larghezza adattata al testo */
     -fx-min-width: -1;
-    /* spazio ai lati del testo */
-    -fx-padding: 0 14 0 14;
-    /* colore del testo non selezionato */
-    -fx-text-fill: -gl-ink;
-    /* spessore del testo */
-    -fx-font-weight: 500;
+
+    -fx-padding: 0 14 0 14; /* spazio ai lati del testo */
+    -fx-text-fill: -gl-ink; /* colore del testo non selezionato */
+    -fx-font-weight: 500;   /* spessore del testo */
 }
+
 .segment-button-text:selected {
-    /* colore del testo del bottone scelto */
-    -fx-text-fill: -gl-onaccent;
+    -fx-text-fill: -gl-onaccent;    /* colore del testo del bottone scelto */
+    -fx-border-radius: 8;           /* angoli arrotondati del bordo */
 }
+
+
+
+
+
 
 
 /* =====================================================================================
@@ -755,6 +753,10 @@
 }
 
 
+
+
+
+
 /* =====================================================================================
    7. LOGIN
    ===================================================================================== */
@@ -795,6 +797,10 @@
     /* ombra sotto il popup */
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.18), 12, 0, 0, 4);
 }
+
+
+
+
 
 
 /* =====================================================================================
@@ -957,6 +963,10 @@
 }
 
 
+
+
+
+
 /* =====================================================================================
    9. DASHBOARD - testata, ricerca, filtri
    ===================================================================================== */
@@ -1007,6 +1017,10 @@
 }
 
 
+
+
+
+
 /* =====================================================================================
    10. DASHBOARD - griglia articoli e paginazione
    ===================================================================================== */
@@ -1023,8 +1037,7 @@
 }
 /* contenitore della griglia */
 .items-container {
-    /* spazio interno */
-    -fx-padding: 4 4 16 4;
+    -fx-padding: 4 4 16 4;  /* spazio interno */
 }
 /* griglia di card articolo */
 .item-grid {
@@ -1204,6 +1217,10 @@
 }
 
 
+
+
+
+
 /* =====================================================================================
    11. POPUP, MENU E DIALOG
    ===================================================================================== */
@@ -1344,6 +1361,10 @@
 }
 
 
+
+
+
+
 /* =====================================================================================
    12. CHAT ASSISTENTE
    ===================================================================================== */
@@ -1423,6 +1444,10 @@
     /* spazio interno */
     -fx-padding: 12;
 }
+
+
+
+
 
 
 /* =====================================================================================
@@ -1536,6 +1561,11 @@
     /* grandezza del testo */
     -fx-font-size: 14px;
 }
+
+
+
+
+
 
 
 /* =====================================================================================
@@ -1673,6 +1703,10 @@
 }
 
 
+
+
+
+
 /* =====================================================================================
    15. PANNELLO ADMIN
    ===================================================================================== */
@@ -1726,6 +1760,10 @@
     /* spessore del testo */
     -fx-font-weight: 600;
 }
+
+
+
+
 
 
 /* =====================================================================================

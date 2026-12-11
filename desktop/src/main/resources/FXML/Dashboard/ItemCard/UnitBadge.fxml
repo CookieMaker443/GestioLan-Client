@@ -13,7 +13,7 @@
   Controller: setSymbol(String) -> se vuoto mostra boxIcon, altrimenti symbolLabel.
 -->
 <StackPane fx:id="badge" styleClass="unit-badge" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-           fx:controller="com.gestiolan.controller.components.UnitBadgeController">
+           fx:controller="it.cookie.progetti.controllers.Dashboard.ItemCard.UnitBadgeController">
     <Group fx:id="boxIcon">
         <SVGPath styleClass="icon, unit-icon" content="M3 8l9-5 9 5v9l-9 5-9-5z M3 8l9 5 9-5 M12 13v9"/>
     </Group>

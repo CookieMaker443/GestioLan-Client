@@ -19,7 +19,7 @@ public class NetworkManager {
     private final String HTTPS = "https://";
     private boolean useHttps = false;
 
-    public static NetworkManager istance;
+    private static NetworkManager istance;
 
 
     
