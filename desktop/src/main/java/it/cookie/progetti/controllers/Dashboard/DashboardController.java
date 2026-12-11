@@ -1,6 +1,6 @@
 package it.cookie.progetti.controllers.Dashboard;
 
-import it.cookie.progetti.managers.ThemeManager.ThemeManager;
+import it.cookie.progetti.managers.ItemCardManager;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
@@ -16,161 +16,116 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
 public class DashboardController {
-    @FXML
-    private StackPane root;                     // nodo base
+    
+    @FXML private StackPane root;                     // nodo base
 
-    @FXML
-    private VBox sidebar;                       // Contenitore del logo e delle  categorie
+    @FXML private VBox sidebar;                       // Contenitore del logo e delle  categorie
 
 
     // Variabili per la gestione della sezione delle categorie
-    @FXML
-    private ScrollPane categoryScroll;          // contenitore del VBox categoryList per scrollare le righe
+    @FXML private ScrollPane categoryScroll;          // contenitore del VBox categoryList per scrollare le righe
 
-    @FXML
-    private VBox categoryList;                  // Contenitore per le righe delle categorie
+    @FXML private VBox categoryList;                  // Contenitore per le righe delle categorie
 
-    @FXML
-    private Button newCategoryButton;
+    @FXML private Button newCategoryButton;
 
-    @FXML
-    private Button deleteCategoriesButton;
+    @FXML private Button deleteCategoriesButton;
 
 
     // Variabili per la gestione della sezione principale della dashboard
-    @FXML
-    private VBox mainArea;                      // Contenitore per la sezione principale della dashboard (barra di ricerca, filtri, visualizzazione item, ecc.)
+    @FXML private VBox mainArea;                      // Contenitore per la sezione principale della dashboard (barra di ricerca, filtri, visualizzazione item, ecc.)
 
-    @FXML
-    private VBox topSection;                    // Contenitore per la barra di ricerca e i filtri
+    @FXML private VBox topSection;                    // Contenitore per la barra di ricerca e i filtri
 
-    @FXML
-    private Button avatarButton;                // Bottone per aprire il menu del profilo
+    @FXML private Button avatarButton;                // Bottone per aprire il menu del profilo
 
 
     // Variabili per la gestione della ricerca e dei filtri
-    @FXML
-    private TextField searchField;              // barra di ricerca
+    @FXML private TextField searchField;              // barra di ricerca
 
-    @FXML
-    private ToggleButton searchByNameToggle;    // ricerca per nome
+    @FXML private ToggleButton searchByNameToggle;    // ricerca per nome
 
-    @FXML
-    private ToggleGroup searchModeGroup;
+    @FXML private ToggleGroup searchModeGroup;
 
-    @FXML
-    private ToggleButton searchByIdToggle;      // ricerca per ID
+    @FXML private ToggleButton searchByIdToggle;      // ricerca per ID
 
 
     // Filtri di quantita
-    @FXML
-    private CheckBox quantityFilterCheck;       // checkbox per abilitare/disabilitare il filtro di quantità
+    @FXML private CheckBox quantityFilterCheck;       // checkbox per abilitare/disabilitare il filtro di quantità
 
-    @FXML
-    private TextField quantityField;            // filtro di quantità (in interi)
+    @FXML private TextField quantityField;            // filtro di quantità (in interi)
 
-    @FXML
-    private ComboBox compareCombo;              // filtro di maggiore o minore
+    @FXML private ComboBox compareCombo;              // filtro di maggiore o minore
 
-    @FXML
-    private ComboBox unitTypeCombo;             // filtro di tipo di unità (es. kg, l, item, ecc.)
+    @FXML private ComboBox unitTypeCombo;             // filtro di tipo di unità (es. kg, l, item, ecc.)
 
 
     // Variabili sui filtri di categotrie e immagini
-    @FXML
-    private ToggleButton imagesAllToggle;
+    @FXML private ToggleButton imagesAllToggle;
 
-    @FXML
-    private ToggleGroup imageFilterGroup;
+    @FXML private ToggleGroup imageFilterGroup;
 
-    @FXML
-    private ToggleButton imagesWithToggle;
+    @FXML private ToggleButton imagesWithToggle;
 
-    @FXML
-    private ToggleButton imagesWithoutToggle;
+    @FXML private ToggleButton imagesWithoutToggle;
 
-    @FXML
-    private ToggleButton categoriesAllToggle;
+    @FXML private ToggleButton categoriesAllToggle;
 
-    @FXML
-    private ToggleGroup categoryFilterGroup;
+    @FXML private ToggleGroup categoryFilterGroup;
 
-    @FXML
-    private ToggleButton categoriesWithToggle;
+    @FXML private ToggleButton categoriesWithToggle;
 
-    @FXML
-    private ToggleButton categoriesWithoutToggle;
+    @FXML private ToggleButton categoriesWithoutToggle;
 
 
     // Variabili dei 4 tasti principali della dashboard
-    @FXML
-    private Button resetButton;
+    @FXML private Button resetButton;
 
-    @FXML
-    private Button searchButton;
+    @FXML private Button searchButton;
 
-    @FXML
-    private Button addButton;
+    @FXML private Button addButton;
 
-    @FXML
-    private Button deleteButton;
+    @FXML private Button deleteButton;
 
-    @FXML
-    private Label selectionHintLabel;
+    @FXML private Label selectionHintLabel;
 
 
     // Variabili per la gestione della visualizzazione degli item
-    @FXML
-    private ScrollPane itemScroll;
+    @FXML private ScrollPane itemScroll;
 
-    @FXML
-    private Label noItemsLabel;
+    @FXML private Label noItemsLabel;
 
-    @FXML
-    private FlowPane itemGrid;
+    @FXML private FlowPane itemGrid;
 
     /*
-    @FXML
-    private VBox ItemCard; // Da aggiungere
+    @FXML private VBox ItemCard; // Da aggiungere
     */
 
     // Variabili per la gestione della paginazione
-    @FXML
-    private HBox paginationBar;
+    @FXML private HBox paginationBar;
 
-    @FXML
-    private Label rangeLabel;
+    @FXML private Label rangeLabel;
 
-    @FXML
-    private Button firstPageButton;
+    @FXML private Button firstPageButton;
 
-    @FXML
-    private Button prevPageButton;
+    @FXML private Button prevPageButton;
 
-    @FXML
-    private Label pageLabel;
+    @FXML private Label pageLabel;
 
-    @FXML
-    private Button nextPageButton;
+    @FXML private Button nextPageButton;
 
-    @FXML
-    private Button lastPageButton;
+    @FXML private Button lastPageButton;
 
 
     // Riferimetni per oggetti esterni
-    @FXML 
-    private ChatPanelController chatPanelController;
-    @FXML 
-    private ProfileMenuController profileMenuController;
+    @FXML private ChatPanelController chatPanelController;
+    @FXML private ProfileMenuController profileMenuController;
     
-    @FXML
-    private VBox chatPanel;         // Contenitore per il pannello della chat (es. lista conversazioni, messaggi)
+    @FXML private VBox chatPanel;         // Contenitore per il pannello della chat (es. lista conversazioni, messaggi)
 
-    @FXML
-    private VBox profileMenu;       // Contenitore per il menu del profilo (es. impostazioni, logout)
+    @FXML private VBox profileMenu;       // Contenitore per il menu del profilo (es. impostazioni, logout)
 
-    @FXML
-    private Button chatFab;         // Floating Action Button per aprire/chiudere il pannello della chat
+    @FXML private Button chatFab;         // Floating Action Button per aprire/chiudere il pannello della chat
 
     
     // ----- Setup iniziale
@@ -185,6 +140,10 @@ public class DashboardController {
 
         // Imposta la callback per la chiusura del pannello chat
         chatPanelController.setOnCloseRequested(this::onOpenChat);
+
+        // dice a ItemCardManager dove mettere le varie card
+        ItemCardManager.getInstance().setContainer(itemGrid);
+        //carica le categorie
     }
 
     // ====== Sidebar categorie ======
@@ -195,12 +154,129 @@ public class DashboardController {
 
     // ====== Testata / ricerca / filtri ======
     @FXML private void onToggleProfileMenu() { profileMenu.setVisible(!profileMenu.isVisible()); }
-    @FXML private void onSearch() { ThemeManager.getInstance().setTheme("mono"); }
+    
+    @FXML private void onSearch() { 
+        if(isSearchingByID()) {
+            startSearchByID();
+        } else if (isSearchingByName()) {
+            startSearchByName();
+        }
+     }
+
+    private boolean isSearchingByID(){ return (searchByIdToggle.isDisabled() && !searchByNameToggle.isDisabled()); }
+    private boolean isSearchingByName() { return (searchByIdToggle.isDisabled() && !searchByNameToggle.isDisabled()); }
+
+    private void startSearchByID(){
+            String name = searchField.getText();
+
+            // check if quantity filter is used
+            boolean useQtyFilter = checkIfUseQtyFilter();
+            boolean searchLessQty = setQtySearchFilter();
+            /*int*/ String qtyValue = quantityField.getText();  // dovrebbe essere un numero
+            String selectedTypeQty = unitTypeCombo.getId();
+
+            // check if image filter is used
+            boolean useImageFilter = checkIfUseImageFilter();
+            boolean imageFilter = setImageFilter();
+
+            // check if category is set, and if true, calc the IDs
+            boolean useCategoryFilter = checkIfUseCategoryFilter(); // aggiungere la checkbox
+            boolean categoryFilter = setCategoryFilter();
+            int categoryId = categoryFilter ? setCategoryToSearch() : 0;
+            
+            ItemCardManager.getInstance().loadItems(name, 
+                useQtyFilter, searchLessQty, 1, selectedTypeQty, 
+                useImageFilter, imageFilter,
+                useCategoryFilter, categoryFilter, categoryId);
+    }
+
+    private void startSearchByName() {
+        String name = searchField.getText();
+
+            // check if quantity filter is used
+            boolean useQtyFilter = checkIfUseQtyFilter();
+            boolean searchLessQty = setQtySearchFilter();
+            /*int*/ String qtyValue = quantityField.getText();  // dovrebbe essere un numero
+            String selectedTypeQty = unitTypeCombo.getId();
+
+            // check if image filter is used
+            boolean useImageFilter = checkIfUseImageFilter();
+            boolean imageFilter = setImageFilter();
+
+            // check if category is set, and if true, calc the IDs
+            boolean useCategoryFilter = checkIfUseCategoryFilter(); // aggiungere la checkbox
+            boolean categoryFilter = setCategoryFilter();
+            int categoryId = categoryFilter ? setCategoryToSearch() : 0;
+            
+            ItemCardManager.getInstance().loadItems(name, 
+                useQtyFilter, searchLessQty, 1, selectedTypeQty, 
+                useImageFilter, imageFilter,
+                useCategoryFilter, categoryFilter, categoryId);   
+    }
+
+    private boolean checkIfUseQtyFilter(){ return (quantityFilterCheck.isPressed()); }
+
+    private boolean setQtySearchFilter() {
+        // cerca item con quantità minore?
+        // true : < | false : >
+        return (compareCombo.getId().equals(">"));
+    }
+
+    private boolean checkIfUseImageFilter(){ return (imagesAllToggle.isDisabled()); }
+
+    private boolean setImageFilter() {
+        // se true, trova solo item con  immagini
+        // se false, trova item senza immagini
+        boolean hasImageOnly = true;
+        if (!imagesWithToggle.isDisabled()) { // se è abilitato, cerchi item con le immagini
+            hasImageOnly = true;
+        } else if (!imagesWithoutToggle.isDisabled()) { // se è disabilitato, cerchi item senza le immagini
+            hasImageOnly = true;
+        }
+
+        return hasImageOnly;
+    }
+
+    private boolean checkIfUseCategoryFilter(){ return (categoriesAllToggle.isDisabled()); }
+
+    private boolean setCategoryFilter() {
+        // se true, trova solo item con categorie (quelle selezionate)
+        // se false, trova item senza categorie
+        boolean hasCatOnly = true;
+        if (!categoriesWithToggle.isDisabled()) { // se è abilitato, cerchi item con categorie
+            hasCatOnly = true;
+        } else if (!categoriesWithoutToggle.isDisabled()) { // se è disabilitato, cerchi item senza le categorie
+            hasCatOnly = true;
+        }
+
+        return hasCatOnly;
+    }
+
+    private int setCategoryToSearch(){
+        /*
+        int counter = 0;
+        for (cat in category) {
+            if (cat.isSelected())  
+                counter += cat.Id;  
+        }
+
+        return counter;
+        */
+       return 0;
+    }
+
+
+
 
     @FXML private void onReset() { 
         // Filtri immagini e categorie -> "tutti gli articoli"
         imagesAllToggle.setSelected(true);
+        imagesWithoutToggle.setSelected(false);
+        imagesWithToggle.setSelected(false);
+
         categoriesAllToggle.setSelected(true);
+        categoriesWithoutToggle.setSelected(false);
+        categoriesWithToggle.setSelected(false);
 
         // Filtro quantità: checkbox spenta, quantità a 0, confronto e tipo senza valore
         quantityFilterCheck.setSelected(false);
@@ -243,6 +319,5 @@ public class DashboardController {
         // sposta il FAB di 400px a sinistra se la chat è aperta, altrimenti lo riporta a destra
         chatFab.setTranslateX(open ? -400 : 0);
     }
-
 
 }

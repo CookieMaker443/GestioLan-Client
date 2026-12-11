@@ -19,11 +19,21 @@ public class ItemNetController extends Subject {
     private final HttpClient httpClient = HttpClient.newHttpClient();
     private final ObjectMapper objectMapper = new ObjectMapper().registerModule(new JavaTimeModule());
 
+    private static ItemNetController istance;
+
+    public static synchronized ItemNetController getInstance() {
+        if(istance == null) {
+            istance = new ItemNetController();
+        }
+        return istance;
+    }
+
     public void fetchItems(
         String name,
-        boolean useQty, int qtyValue, String selectedTypeQty, 
-        boolean hasImageOnly, 
-        boolean useCategory, int categoryId)
+        boolean useQtyFilter, boolean searchLessQty, int qtyValue, 
+        String selectedTypeQty, 
+        boolean useImageFilter, boolean hasImageOnly, 
+        boolean useCategoryFilter, boolean useCategory, int categoryId)
     {
         try{
 
@@ -42,22 +52,36 @@ public class ItemNetController extends Subject {
             if(name != null && !name.isEmpty()) {
                 urlBuilder.append("name=").append(name).append("&");
             }
-            if (useQty) {
+
+            if (useQtyFilter) {
                 urlBuilder.append("quantity=")
                 .append(qtyValue)
                 .append("&type_quantity=")
                 .append(selectedTypeQty)
+                .append("&searchLess=")
+                .append(searchLessQty)
                 .append("&");
             }
-            if (hasImageOnly) {
-                urlBuilder.append("has_image=true&");
+            
+            if(useImageFilter) {
+                if (hasImageOnly) {
+                    urlBuilder.append("has_image=true&");
+                } else {
+                    urlBuilder.append("has_image=false&");  
+                }
             }
-            if (useCategory) {
-                urlBuilder.append("has_category=true&")
-                .append("id_category=")
-                .append(categoryId)
-                .append("&");
+
+            if(useCategoryFilter){
+                if (useCategory) {
+                    urlBuilder.append("has_category=true&")
+                    .append("id_category=")
+                    .append(categoryId)
+                    .append("&");
+                } else {
+                    urlBuilder.append("has_category=false&");
+                }
             }
+            
 
             urlBuilder.setLength(urlBuilder.length() - 1); // Rimuove l'ultimo '&' o '?' se presente
 
@@ -75,7 +99,7 @@ public class ItemNetController extends Subject {
             httpClient.sendAsync(request, HttpResponse.BodyHandlers.ofString())
                     .thenAccept(response -> {
                     if (response.statusCode() == 200) {
-                        handleSuccessfulLogin(response.body());
+                        handleSuccessfulResponse(response.body());
                     } else {
                         System.err.println("Errore Risposta Items: " + response.statusCode() + " - " + response.body());
                         String errorMessage = "items.CANNOT_FETCH"; // Default
@@ -112,7 +136,7 @@ public class ItemNetController extends Subject {
         }
     }
 
-    private void handleSuccessfulLogin(String responseBody){
+    private void handleSuccessfulResponse(String responseBody){
         try {
             // Deserializza il JSON in una lista di Item
             List<Item> items = objectMapper.readValue(

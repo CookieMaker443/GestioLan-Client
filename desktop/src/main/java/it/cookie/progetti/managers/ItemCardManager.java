@@ -3,7 +3,7 @@ package it.cookie.progetti.managers;
 import java.io.IOException;
 import java.util.List;
 
-import it.cookie.progetti.controllers.Dashboard.Containers.ItemCardController;
+import it.cookie.progetti.controllers.Dashboard.ItemCard.ItemCardController;
 import it.cookie.progetti.managers.SceneManager.SceneKeys;
 import it.cookie.utils.interfaces.observer.Observer;
 import it.cookie.utils.interfaces.observer.Subject;
@@ -36,10 +36,18 @@ public class ItemCardManager implements Observer {
     }
 
     // Chiama questo per avviare il fetch
-    public void loadItems(String name,boolean useQty, int qtyValue, String selectedTypeQty,
-                          boolean hasImageOnly, boolean useCategory, int categoryId) {
-        itemNetController.fetchItems(name, useQty, qtyValue, selectedTypeQty,
-                                     hasImageOnly, useCategory, categoryId);
+    public void loadItems(
+        String name,
+        boolean useQtyFilter, boolean searchLessQty, int qtyValue, 
+        String selectedTypeQty, 
+        boolean useImageFilter, boolean hasImageOnly, 
+        boolean useCategoryFilter, boolean useCategory, int categoryId) {
+
+        itemNetController.fetchItems(name, 
+                useQtyFilter, searchLessQty, qtyValue, 
+                selectedTypeQty,
+                useImageFilter, hasImageOnly, 
+                useCategoryFilter, useCategory, categoryId);
     }
 
     @Override
@@ -72,8 +80,10 @@ public class ItemCardManager implements Observer {
 
         for (Item item : items) {
             try {
+                //prende l fxml della card
                 FXMLLoader loader = new FXMLLoader(getClass().getResource(cardPath));
                 Node cardNode = loader.load();
+                // prende il controller di quella card
                 ItemCardController controller = loader.getController();
                 controller.setItem(item);
                 cardsContainer.getChildren().add(cardNode);
