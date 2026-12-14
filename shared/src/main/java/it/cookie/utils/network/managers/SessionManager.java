@@ -59,7 +59,7 @@ public class SessionManager extends Subject implements Observer{
         current_user = null;
     }
 
-    public boolean IsUserLogged() {
+    public boolean isUserLogged() {
         return current_user != null;
     }
 }

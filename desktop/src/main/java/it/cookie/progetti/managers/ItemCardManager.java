@@ -43,11 +43,29 @@ public class ItemCardManager implements Observer {
         boolean useImageFilter, boolean hasImageOnly, 
         boolean useCategoryFilter, boolean useCategory, int categoryId) {
 
+        System.out.println("ItemCardManager: Avvio fetch items con parametri:");
+        System.out.println("  - Name: " + name);
+        System.out.println("  - Use Qty Filter: " + useQtyFilter);
+        System.out.println("  - Search Less Qty: " + searchLessQty);
+        System.out.println("  - Qty Value: " + qtyValue);
+        System.out.println("  - Selected Type Qty: " + selectedTypeQty);
+        System.out.println("  - Use Image Filter: " + useImageFilter);
+        System.out.println("  - Has Image Only: " + hasImageOnly);
+        System.out.println("  - Use Category Filter: " + useCategoryFilter);
+        System.out.println("  - Use Category: " + useCategory);
+        System.out.println("  - Category Id: " + categoryId);
+
         itemNetController.fetchItems(name, 
                 useQtyFilter, searchLessQty, qtyValue, 
                 selectedTypeQty,
                 useImageFilter, hasImageOnly, 
                 useCategoryFilter, useCategory, categoryId);
+    }
+
+    // Chiama questo per avviare il fetch con id
+    // Chiama questo per avviare il fetch per uno o più id
+    public void loadItemsByIds(List<Integer> ids) {
+        itemNetController.fetchItemsByIds(ids);
     }
 
     @Override

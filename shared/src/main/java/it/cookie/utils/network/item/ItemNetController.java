@@ -1,10 +1,14 @@
 package it.cookie.utils.network.item;
 
 import java.net.URI;
+import java.net.URLEncoder;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Objects;
+import java.util.concurrent.CompletableFuture;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
@@ -35,6 +39,13 @@ public class ItemNetController extends Subject {
         boolean useImageFilter, boolean hasImageOnly, 
         boolean useCategoryFilter, boolean useCategory, int categoryId)
     {
+
+        // senza login non c'è il JWT: notifico l'errore e non invio la richiesta
+        if (!SessionManager.getInstance().isUserLogged()) {
+            Notify("login.NOT_LOGGED_IN"); // il popup leggerà questa chiave
+            return;
+        }
+
         try{
 
             /* https://cookie.gestiolan.lan/api/Items/GetItems?
@@ -48,9 +59,12 @@ public class ItemNetController extends Subject {
 
             // costruisce la richiesta
             // costruisce la query dell'url in base ai parametri passati
-            StringBuilder urlBuilder = new StringBuilder(NetworkManager.getInstance().GetBaseURL() + "/api/Items?");
+            // endpoint per la ricerca per nome, con il nome codificato per l'URL
+            StringBuilder urlBuilder = new StringBuilder(NetworkManager.getInstance().GetBaseURL() + "/api/Items/GetItems?");
             if(name != null && !name.isEmpty()) {
-                urlBuilder.append("name=").append(name).append("&");
+                urlBuilder.append("name=")
+                .append(URLEncoder.encode(name, StandardCharsets.UTF_8))
+                .append("&");
             }
 
             if (useQtyFilter) {
@@ -85,6 +99,12 @@ public class ItemNetController extends Subject {
 
             urlBuilder.setLength(urlBuilder.length() - 1); // Rimuove l'ultimo '&' o '?' se presente
 
+            System.out.println("ItemNetController: URL richiesta items: " + urlBuilder.toString());
+            System.out.println("ItemNetController: JWT: " + SessionManager.getInstance().getJWT());
+            System.out.println("ItemNetController: User: " + SessionManager.getInstance().getUsername());
+            System.out.println("ItemNetController: Mail: " + SessionManager.getInstance().getEmail());
+            System.out.println("ItemNetController: isLogged: " + SessionManager.getInstance().isUserLogged());
+
             HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(urlBuilder.toString()))
                 .timeout(java.time.Duration.ofMillis(NetworkManager.getInstance().getTimeout()))
@@ -100,6 +120,9 @@ public class ItemNetController extends Subject {
                     .thenAccept(response -> {
                     if (response.statusCode() == 200) {
                         handleSuccessfulResponse(response.body());
+                    } else if (response.statusCode() == 401) {
+                        SessionManager.getInstance().ClearSession(); // token scaduto o non valido: la sessione non è più valida
+                        Notify("login.UNAUTHORIZED");
                     } else {
                         System.err.println("Errore Risposta Items: " + response.statusCode() + " - " + response.body());
                         String errorMessage = "items.CANNOT_FETCH"; // Default
@@ -121,7 +144,6 @@ public class ItemNetController extends Subject {
                     } else if (cause instanceof java.net.ConnectException) {
                         errorKey = "login.SERVER_UNREACHABLE";
                     } else if (cause instanceof java.net.UnknownHostException) {
-                        // TODO : JWT SCADUTO, SERVER OFFLINE, SERVER NON RAGGIUNGIBILE
                         errorKey = "login.SERVER_UNREACHABLE";
                     }
 
@@ -133,7 +155,68 @@ public class ItemNetController extends Subject {
             });
         } catch (Exception e) {
             e.printStackTrace();
+            Notify("items.CANNOT_FETCH");
         }
+    }
+
+    // Cerca uno o più item per ID: una richiesta per ciascun ID, poi notifica una sola volta con tutti i risultati
+    public void fetchItemsByIds(List<Integer> ids) {
+
+        // senza login non c'è il JWT: notifico l'errore e non invio la richiesta
+        if (!SessionManager.getInstance().isUserLogged()) {
+            Notify("login.NOT_LOGGED_IN"); // il popup leggerà questa chiave
+            return;
+        }
+
+        // distinct: lo stesso ID non viene richiesto due volte
+        List<CompletableFuture<Item>> requests = ids.stream()
+            .distinct()
+            .map(this::requestItemById)
+            .toList();
+
+        CompletableFuture.allOf(requests.toArray(new CompletableFuture[0]))
+            .thenRun(() -> {
+                List<Item> items = requests.stream()
+                    .map(CompletableFuture::join) // join non lancia eccezioni: requestItemById gestisce gli errori
+                    .filter(Objects::nonNull)
+                    .toList();
+
+                if (items.isEmpty()) {
+                    Notify("items.CANNOT_FETCH"); // nessun ID trovato o errore di rete
+                } else {
+                    Notify(items);
+                }
+            });
+    }
+
+    // Richiesta per un singolo ID: se fallisce restituisce null invece di propagare l'errore
+    private CompletableFuture<Item> requestItemById(int id) {
+        HttpRequest request = HttpRequest.newBuilder()
+            .uri(URI.create(NetworkManager.getInstance().GetBaseURL() + "/api/Items/GetItems/" + id))
+            .timeout(java.time.Duration.ofMillis(NetworkManager.getInstance().getTimeout()))
+            .header("Authorization", "Bearer " + SessionManager.getInstance().getJWT())
+            .header("Accept", "application/json")
+            .header("User-Agent", "GestioLan D-Client")
+            .GET()
+            .build();
+
+        return httpClient.sendAsync(request, HttpResponse.BodyHandlers.ofString())
+            .thenApply(response -> {
+                if (response.statusCode() != 200) {
+                    System.err.println("Errore item " + id + ": " + response.statusCode());
+                    return null;
+                }
+                try {
+                    return objectMapper.readValue(response.body(), Item.class);
+                } catch (Exception e) {
+                    System.err.println("Errore parsing item " + id + ": " + e.getMessage());
+                    return null;
+                }
+            })
+            .exceptionally(ex -> {
+                System.err.println("Errore rete item " + id + ": " + ex.getMessage());
+                return null;
+            });
     }
 
     private void handleSuccessfulResponse(String responseBody){

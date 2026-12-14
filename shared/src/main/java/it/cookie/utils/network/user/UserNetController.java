@@ -112,19 +112,27 @@ public class UserNetController extends Subject {
 
     private void handleSuccessfulLogin(String responseBody) {
         try {
-            // Trasforma la risposta JSON in oggetto user (Image non gestita qui    )
-            user loggedUser = objectMapper.readValue(responseBody, user.class);
+            // la risposta ha due parti separate: "user" (dati utente) e "token" (JWT)
+            LoginResponse loginResponse = objectMapper.readValue(responseBody, LoginResponse.class);
 
-            // Update() del SessionManager
+            user loggedUser = loginResponse.getUserData();
+            String token = loginResponse.getToken();
+
+            if (loggedUser == null || token == null || token.isBlank()) {
+                System.err.println("Login riuscito ma risposta incompleta");
+                Notify(MessageText.known("login.ParsingError"));
+                return;
+            }
+
+            // il token non sta dentro l'oggetto user nel JSON: lo imposto qui
+            loggedUser.setJWT(token);
+
             Notify(loggedUser);
-            
-            
             System.out.println("Login effettuato con successo!");
         } catch (Exception e) {
             System.err.println("Errore nel parsing della risposta: " + e.getMessage());
             Notify(MessageText.known("login.ParsingError"));
         }
-        
     }
 
     public void UserRegister() {}

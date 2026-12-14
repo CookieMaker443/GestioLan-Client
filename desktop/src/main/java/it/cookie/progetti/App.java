@@ -29,7 +29,7 @@ public class App extends Application
         
         // Inizializza lo SceneManager
         SceneManager.getInstance()
-                .loadScene(primaryStage, SceneManager.SceneKeys.DASHBOARD_VIEW, // TODO: Cambiare in LOGIN_VIEW finita la dashboard
+                .loadScene(primaryStage, SceneManager.SceneKeys.LOGIN_VIEW, // TODO: Cambiare in LOGIN_VIEW finita la dashboard
                     LanguageManager.getInstance().getBundle().getString("app.title"), MIN_WIDTH, MIN_HEIGHT);
     }
 
