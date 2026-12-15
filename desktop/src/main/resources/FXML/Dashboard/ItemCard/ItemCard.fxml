@@ -16,7 +16,7 @@
 -->
 <VBox fx:id="card" styleClass="item-card" prefWidth="220" minWidth="200" onMouseClicked="#onCardClicked"
       xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.gestiolan.controller.components.ItemCardController">
+      fx:controller="it.cookie.progetti.controllers.Dashboard.ItemCard.ItemCardController">
 
     <StackPane styleClass="item-card-image-area" prefHeight="150" minHeight="150" maxHeight="150">
         <ImageView fx:id="itemImage" fitHeight="150" fitWidth="220" preserveRatio="true" visible="false" managed="false"/>

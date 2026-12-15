@@ -99,7 +99,7 @@ public class ItemCardManager implements Observer {
         for (Item item : items) {
             try {
                 //prende l fxml della card
-                FXMLLoader loader = new FXMLLoader(getClass().getResource(cardPath));
+                FXMLLoader loader = new FXMLLoader(getClass().getResource(cardPath), LanguageManager.getInstance().getBundle());
                 Node cardNode = loader.load();
                 // prende il controller di quella card
                 ItemCardController controller = loader.getController();
