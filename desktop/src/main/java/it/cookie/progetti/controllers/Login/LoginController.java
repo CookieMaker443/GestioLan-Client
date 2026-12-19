@@ -19,7 +19,6 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 public class LoginController implements Observer{
-    UserNetController userNetController = new UserNetController();
 
     @FXML
     private TextField usernameField;
@@ -38,7 +37,7 @@ public class LoginController implements Observer{
         System.out.println("LoginController initialized: connecting components...");
         
         // Colleghiamo la rete al SessionManager
-        userNetController.Attach(SessionManager.getInstance());
+        UserNetController.getInstance().Attach(SessionManager.getInstance());
     }
 
     @FXML
@@ -62,7 +61,7 @@ public class LoginController implements Observer{
         SessionManager.getInstance().Attach(this);  
 
         // passa la richiesta di login al UserNetController ed esegui il login
-        userNetController.UserLogin(username, password); 
+        UserNetController.getInstance().UserLogin(username, password); 
     }
 
     // possibile refactor

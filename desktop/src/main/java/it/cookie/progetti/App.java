@@ -3,8 +3,12 @@ package it.cookie.progetti;
 
 import it.cookie.progetti.managers.LanguageManager;
 import it.cookie.progetti.managers.SceneManager;
+import it.cookie.utils.network.item.ItemNetController;
 import it.cookie.utils.network.managers.SessionManager;
+import it.cookie.utils.network.managers.UiExecutor;
+import it.cookie.utils.network.user.UserNetController;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.stage.Stage;
 
 
@@ -26,6 +30,9 @@ public class App extends Application
         LanguageManager.getInstance();                  // Inizializza il LanguageManager
         // ThemeManager.getInstance();                     // Inizializza il ThemeManager
 
+        UserNetController.getInstance().setUiExecutor(Platform::runLater);
+        ItemNetController.getInstance().setUiExecutor(Platform::runLater);
+        
         
         // Inizializza lo SceneManager
         SceneManager.getInstance()

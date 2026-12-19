@@ -6,7 +6,7 @@ import it.cookie.utils.network.user.user;
 
 public class SessionManager extends Subject implements Observer{
 
-    user current_user;
+    private volatile user current_user;   // volatile: il thread di dispatch vede subito i cambiamenti fatti dal thread di rete
     private static SessionManager instance;
 
     private SessionManager() {}
@@ -18,24 +18,24 @@ public class SessionManager extends Subject implements Observer{
         return instance;
     }
 
+    public String getJWT() {
+        return current_user == null ? null : current_user.getJWT();   // niente NullPointerException se non sono loggato
+    }
+
     public String getUsername() {
-        return current_user.getUsername();
+        return current_user == null ? null : current_user.getUsername();
+    }
+
+    public String getEmail() {
+        return current_user == null ? null : current_user.getEmail();
     }
 
     private void setUsername(String username) {
         current_user.setUsername(username);
     }
 
-    public String getEmail() {
-        return current_user.getEmail();
-    }
-
     private void setEmail(String email) {
         current_user.setEmail(email);
-    }
-
-    public String getJWT() {
-        return current_user.getJWT();
     }
 
     private void setJWT(String JWT) {
