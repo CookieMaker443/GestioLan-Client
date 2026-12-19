@@ -27,7 +27,8 @@ public class SceneManager {
         LOGIN_VIEW("LoginView"),
         SERVER_CONFIG_POPUP("ServerConfigView"),
         DASHBOARD_VIEW("DashboardView"),
-        ITEM_CARD("ItemCard");
+        ITEM_CARD("ItemCard"),
+        ITEM_CARD_POPUP("ItemCardPopup");
 
         private final String key;
 
@@ -159,5 +160,9 @@ public class SceneManager {
         alert.showAndWait();
     }
 
-
+    // carica un FXML senza creare una finestra: il chiamante decide dove metterlo
+    public FXMLLoader createLoader(SceneKeys sceneKey) {
+        return new FXMLLoader(getClass().getResource(FXML_SCENES.get(sceneKey.getKey())),
+            LanguageManager.getInstance().getBundle());
+    }
 }

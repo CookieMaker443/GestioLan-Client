@@ -1,5 +1,6 @@
 package it.cookie.progetti.controllers.Dashboard.ItemCard;
 
+
 import it.cookie.utils.network.item.Item;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -7,6 +8,7 @@ import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
 public class ItemCardController {
@@ -48,7 +50,9 @@ public class ItemCardController {
     // richiamato da FXML: onMouseClicked="#onCardClicked"
     @FXML
     private void onCardClicked(MouseEvent event) {
-        System.out.println("Card clicked: " + item.getName());
-        // per ora vuoto: quando ci sarà la modalità elimina, qui va notificata la dashboard
+        // la dashboard è la radice della scena: il popup si aggiunge sopra di lei
+        if (card.getScene().getRoot() instanceof StackPane host) {
+            ItemCardPopupController.show(item, host);
+        }
     }
 }

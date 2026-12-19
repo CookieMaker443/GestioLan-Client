@@ -21,7 +21,7 @@
      Modalità modifica: titleField visibile, descriptionArea editabile, footer = [Annulla modifiche] ........ [Salva]
      (il controller alterna visible/managed dei bottoni e di titleBox). -->
 <StackPane fx:id="root" styleClass="overlay" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-           fx:controller="com.gestiolan.controller.ItemDetailController">
+           fx:controller="it.cookie.progetti.controllers.Dashboard.ItemCard.ItemCardPopupController">
     <VBox fx:id="dialog" styleClass="dialog, dialog-accent" maxWidth="760" maxHeight="-Infinity">
 
         <!-- Intestazione -->
@@ -67,7 +67,7 @@
                         <StackPane alignment="TOP_LEFT">
                             <HBox alignment="CENTER_LEFT" spacing="10">
                                 <Button fx:id="unitButton" styleClass="unit-button" onAction="#onToggleUnitMenu">
-                                    <graphic><fx:include fx:id="unitBadge" source="components/UnitBadge.fxml" styleClass="unit-badge-md"/></graphic>
+                                    <graphic><fx:include fx:id="unitBadge" source="UnitBadge.fxml" styleClass="unit-badge-md"/></graphic>
                                     <tooltip><Tooltip text="%item.unitTip"/></tooltip>
                                 </Button>
                                 <TextField fx:id="quantityField" styleClass="form-input, quantity-input" prefWidth="140" maxWidth="140"/>
